@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Physical Science Tuition — MCQ Exam</title>
+  <meta name="description" content="Class X Physical Science MCQ exam website for Bengali medium students." />
+  <style>
+    :root{--bg:#0f172a;--panel:#111827;--muted:#cbd5e1;--text:#e5e7eb;--brand:#22d3ee;--accent:#38bdf8;--error:#ef4444;--ok:#22c55e}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans",sans-serif;background:linear-gradient(120deg,#0b1220,#101828 55%,#0b1020);color:var(--text)}
+    header{padding:28px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:rgba(16,24,40,.85);backdrop-filter:blur(6px);z-index:5}
+    header h1{margin:0 0 6px 0;font-weight:800;font-size:clamp(18px,3.6vw,28px);letter-spacing:.2px}
+    header p{margin:2px 0;color:var(--muted)}
+    main{max-width:980px;margin:24px auto;padding:0 16px 72px}
+    .card{background:radial-gradient(1200px 600px at -20% -40%,rgba(56,189,248,.18),transparent 40%),radial-gradient(900px 700px at 120% -30%,rgba(34,211,238,.16),transparent 45%),#0b1220;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 10px 35px rgba(2,8,23,.45);padding:18px 18px}
+    .grid{display:grid;gap:16px}
+    .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    label{display:block;margin:2px 0 6px 4px;font-size:14px;color:var(--muted)}
+    input,select{width:100%;padding:12px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b1324;color:var(--text);outline:none}
+    input[type="number"]{appearance:textfield}
+    .row{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-block;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(56,189,248,.18),rgba(56,189,248,.10));color:var(--text);cursor:pointer;font-weight:600;transition:.2s;box-shadow:0 6px 18px rgba(56,189,248,.16)}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(56,189,248,.22)}
+    .btn.danger{background:linear-gradient(180deg,rgba(239,68,68,.18),rgba(239,68,68,.10));box-shadow:0 6px 18px rgba(239,68,68,.16)}
+    .btn.ghost{background:transparent}
+    .muted{color:var(--muted)}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:#0b1324}
+    .timer{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.6px}
+    .q{padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#0a1426}
+    .q h3{margin:0 0 10px 0;font-size:16px}
+    .options{display:grid;gap:10px;margin-top:10px}
+    .option{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0c1530;display:flex;gap:10px;align-items:flex-start}
+    .option input{width:auto;margin-top:3px}
+    .ok{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.07)}
+    .bad{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.07)}
+    details{border:1px dashed rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+    details>summary{cursor:pointer;font-weight:600}
+    footer{color:var(--muted);text-align:center;padding:30px 12px;border-top:1px solid rgba(255,255,255,.06)}
+    code{background:#0b1324;border:1px solid rgba(255,255,255,.1);padding:2px 6px;border-radius:6px}
+    .brand{color:var(--brand)}
+    .accent{color:var(--accent)}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Physical Science Tuition — MCQ Exam</h1>
+    <p>Teacher: <strong>Ganesh Nandi</strong> • 📞 7718333611 • ✉️ ganeshnandipc1122@gmail.com</p>
+    <p class="muted">Class X (Bengali Medium) • অধ্যায়ভিত্তিক MCQ পরীক্ষা</p>
+  </header>
+
+  <main class="grid" style="gap:22px">
+    <!-- SETUP CARD -->
+    <section id="setup" class="card">
+      <h2 style="margin:4px 0 14px 0">🔰 পরীক্ষার সেটআপ</h2>
+      <div class="grid cols-2">
+        <div>
+          <label for="studentName">পরীক্ষার্থীর নাম</label>
+          <input id="studentName" placeholder="তোমার নাম লিখো" />
+        </div>
+        <div>
+          <label for="chapter">অধ্যায় নির্বাচন</label>
+          <select id="chapter"></select>
+        </div>
+        <div>
+          <label for="qCount">প্রশ্নের সংখ্যা</label>
+          <input id="qCount" type="number" min="1" max="50" value="10" />
+        </div>
+        <div>
+          <label for="negMark">নেগেটিভ মার্কিং (প্রতি ভুলে)</label>
+          <input id="negMark" type="number" min="0" step="0.01" value="0" />
+        </div>
+        <div class="row">
+          <input id="useTimer" type="checkbox" />
+          <label for="useTimer" style="margin:0">⏱️ টাইমার চালু করবো</label>
+        </div>
+        <div>
+          <label for="minutes">সময় (মিনিট)</label>
+          <input id="minutes" type="number" min="1" max="180" value="15" />
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+        <button class="btn" id="startBtn">🚀 Start Exam</button>
+        <span class="muted">শুরু করার পর প্রশ্নগুলো শাফল হবে।</span>
+      </div>
+      <details style="margin-top:14px">
+        <summary>📌 প্রশ্ন যোগ/এডিট করার নিয়ম</summary>
+        <div class="muted" style="margin-top:8px">
+          কোডের <code>questionBank</code> অবজেক্টে অধ্যায়ভিত্তিক প্রশ্ন আছে। প্রতিটি প্রশ্নের ফরম্যাট:
+          <pre style="white-space:pre-wrap;line-height:1.2;background:#0b1324;border:1px solid rgba(255,255,255,.12);padding:10px;border-radius:10px;color:#e5e7eb;overflow:auto">{
+  q: "প্রশ্নের টেক্সট",
+  options: ["পছন্দ ১","পছন্দ ২","পছন্দ ৩","পছন্দ ৪"],
+  correctIndex: 0 // কোন অপশন সঠিক (0=প্রথম)
+}</pre>
+          তুমি চাইলে প্রতিটি অধ্যায়ে যত খুশি প্রশ্ন রাখতে পারো।
+        </div>
+      </details>
+    </section>
+
+    <!-- QUIZ CARD -->
+    <section id="quiz" class="card" hidden>
+      <div class="row" style="justify-content:space-between">
+        <div class="pill">📘 অধ্যায়: <span id="activeChapter" style="margin-left:6px" class="accent"></span></div>
+        <div class="pill">👤 <span id="activeName"></span></div>
+        <div class="pill" id="timerWrap" hidden>⏱️ <span class="timer" id="timer">00:00</span></div>
+      </div>
+      <div id="questions" style="margin-top:16px" class="grid"></div>
+      <div style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="submitBtn">✅ Submit</button>
+        <button class="btn ghost" id="cancelBtn">↩️ Reset</button>
+        <span class="muted">সব প্রশ্নের উত্তর না দিলেও জমা দিতে পারবে।</span>
+      </div>
+    </section>
+
+    <!-- RESULT CARD -->
+    <section id="result" class="card" hidden>
+      <h2 style="margin:4px 0 10px 0">📊 ফলাফল</h2>
+      <p class="muted" id="summary"></p>
+      <div id="review" class="grid" style="margin-top:14px"></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" id="downloadBtn" href="#">⬇️ Download Result (.txt)</a>
+        <a class="btn" id="emailBtn" href="#">✉️ Mail to Teacher</a>
+        <button class="btn" id="againBtn">🔁 Take Again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="yr"></span> Physical Science Tuition • Built for free with GitHub Pages.
+  </footer>
+
+  <script>
+    // ---------- QUESTION BANK ----------
+    // প্রতিটি অধ্যায়ে ন্যূনতম ৩টি উদাহরণ প্রশ্ন দেওয়া আছে। প্রয়োজনে বাড়িয়ে নাও।
+    const questionBank = {
+      env: {
+        title: "পরিবেশের জন্য ভাবনা",
+        questions: [
+          { q: "পরিবেশ দূষণের প্রধান উৎস কোনটি?", options: ["শিল্প কারখানা","বনায়ন","বৃষ্টি","কৃষি জমি"], correctIndex: 0 },
+          { q: "প্লাস্টিক বর্জ্য পরিবেশে দীর্ঘদিন থাকে কেন?", options: ["জৈব অবক্ষয়যোগ্য","অজৈব অবক্ষয়যোগ্য","জলে দ্রবণীয়","উচ্চ বিদ্যুৎ পরিবাহিতা"], correctIndex: 1 },
+          { q: "ওজোন স্তর ক্ষয় হওয়ার প্রধান কারণ কোনটি?", options: ["CO₂","CFCs","N₂","CH₄"], correctIndex: 1 }
+        ]
+      },
+      gas: {
+        title: "গ্যাসের আচরণ",
+        questions: [
+          { q: "Boyle’s Law কোন সম্পর্ক বোঝায়?", options: ["চাপ ∝ তাপ","চাপ∝আয়তন","আয়তন∝তাপমাত্রা","ভর∝তাপ"], correctIndex: 1 },
+          { q: "Charles’ Law অনুযায়ী", options: ["চাপ অপরিবর্তিত অবস্থায় আয়তন ∝ তাপমাত্রা (K)","তাপমাত্রা অপরিবর্তিত অবস্থায় আয়তন ∝ চাপ","চাপ অপরিবর্তিত অবস্থায় ভর ∝ আয়তন","বেগ ∝ তাপ"], correctIndex: 0 },
+          { q: "STP তে ১ মোল গ্যাসের আয়তন কত?", options: ["22.4 L","1 L","2.24 L","0.224 L"], correctIndex: 0 }
+        ]
+      },
+      chem: {
+        title: "রাসায়নিক গণনা",
+        questions: [
+          { q: "Avogadro সংখ্যার মানের কাছাকাছি কোনটি?", options: ["6.022×10²³","6.022×10²","6.022×10⁶","6.022"], correctIndex: 0 },
+          { q: "H₂SO₄-এর মোলার ভর প্রায় কত?", options: ["98 g/mol","36.5 g/mol","44 g/mol","18 g/mol"], correctIndex: 0 },
+          { q: "জলের রাসায়নিক সংকেত—", options: ["H₂O","HO₂","H₂","H₂O₂"], correctIndex: 0 }
+        ]
+      },
+      heat: {
+        title: "তাপের ঘটনাসমূহ",
+        questions: [
+          { q: "তাপ শক্তির SI একক—", options: ["জুল","ক্যালরি","ওয়াট","ওহম"], correctIndex: 0 },
+          { q: "কঠিনে তাপ সঞ্চালনের প্রধান প্রক্রিয়া—", options: ["পরিবহন (Conduction)","প্রবাহন","বিকিরণ","সংবহন"], correctIndex: 0 },
+          { q: "Specific heat বলতে কী বোঝায়?", options: ["একক ভরের তাপমাত্রা ১ K বাড়াতে যে তাপ লাগে","একক আয়তনের তাপ","একক দৈর্ঘ্যের তাপ","একক সময়ে তাপ"], correctIndex: 0 }
+        ]
+      },
+      light: {
+        title: "আলো",
+        questions: [
+          { q: "আলোর বেগ শূন্যস্থানে প্রায়—", options: ["3×10⁸ m/s","3×10⁶ m/s","3×10⁵ km/s","3×10⁴ m/s"], correctIndex: 0 },
+          { q: "প্রতিফলন সূত্র—", options: ["আপতন কোণ = প্রতিফলন কোণ","আপতন কোণ > প্রতিফলন কোণ","আপতন কোণ < প্রতিফলন কোণ","কোনটাই নয়"], correctIndex: 0 },
+          { q: "অবতল দর্পণে ফোকাসের বাইরে বস্তু রাখলে চিত্র—", options: ["বাস্তব ও উল্টো","ভার্চুয়াল ও সোজা","শুধু সোজা","শুধু উল্টো"], correctIndex: 0 }
+        ]
+      },
+      elec: {
+        title: "চলতড়িৎ",
+        questions: [
+          { q: "Ohm’s Law—", options: ["V ∝ I (তাপমাত্রা ধ্রুব)","P ∝ I","R ∝ V","Q ∝ V"], correctIndex: 0 },
+          { q: "প্রতিরোধের SI একক—", options: ["ওহম (Ω)","ওয়াট","ভোল্ট","অ্যাম্পিয়ার"], correctIndex: 0 },
+          { q: "বৈদ্যুতিক ক্ষমতার সূত্র—", options: ["P = VI","P = IR","P = V/R","P = I/R"], correctIndex: 0 }
+        ]
+      }
+    };
+
+    // ---------- STATE ----------
+    const els = {
+      setup: document.getElementById('setup'),
+      quiz: document.getElementById('quiz'),
+      result: document.getElementById('result'),
+      studentName: document.getElementById('studentName'),
+      chapter: document.getElementById('chapter'),
+      qCount: document.getElementById('qCount'),
+      negMark: document.getElementById('negMark'),
+      useTimer: document.getElementById('useTimer'),
+      minutes: document.getElementById('minutes'),
+      startBtn: document.getElementById('startBtn'),
+      submitBtn: document.getElementById('submitBtn'),
+      cancelBtn: document.getElementById('cancelBtn'),
+      againBtn: document.getElementById('againBtn'),
+      activeChapter: document.getElementById('activeChapter'),
+      activeName: document.getElementById('activeName'),
+      timerWrap: document.getElementById('timerWrap'),
+      timer: document.getElementById('timer'),
+      questionsWrap: document.getElementById('questions'),
+      summary: document.getElementById('summary'),
+      review: document.getElementById('review'),
+      downloadBtn: document.getElementById('downloadBtn'),
+      emailBtn: document.getElementById('emailBtn'),
+    };
+
+    let current = { list: [], chapterKey: null, timerId: null, endsAt: null, neg: 0 };
+
+    // ---------- INIT ----------
+    (function init(){
+      // Populate chapters
+      for (const key of Object.keys(questionBank)){
+        const opt = document.createElement('option');
+        opt.value = key; opt.textContent = questionBank[key].title;
+        els.chapter.appendChild(opt);
+      }
+      document.getElementById('yr').textContent = new Date().getFullYear();
+      els.startBtn.addEventListener('click', startExam);
+      els.submitBtn.addEventListener('click', submitExam);
+      els.cancelBtn.addEventListener('click', resetAll);
+      els.againBtn.addEventListener('click', () => { show(els.setup); hide(els.quiz, els.result); resetAll(true); });
+      els.useTimer.addEventListener('change', () => els.timerWrap.hidden = !els.useTimer.checked);
+    })();
+
+    // ---------- HELPERS ----------
+    function show(...nodes){ nodes.forEach(n => n.hidden = false); }
+    function hide(...nodes){ nodes.forEach(n => n.hidden = true); }
+    function shuffle(arr){
+      for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+      return arr;
+    }
+
+    function prepareQuestions(bank, count){
+      const src = bank.questions.slice();
+      shuffle(src);
+      const chosen = src.slice(0, Math.min(count, src.length));
+      return chosen.map(item => {
+        const packed = item.options.map((opt, idx) => ({ opt, correct: idx === item.correctIndex }));
+        shuffle(packed);
+        const options = packed.map(p => p.opt);
+        const correctIndex = packed.findIndex(p => p.correct);
+        return { q: item.q, options, correctIndex };
+      });
+    }
+
+    function renderQuestions(list){
+      els.questionsWrap.innerHTML = '';
+      list.forEach((it, i) => {
+        const block = document.createElement('div');
+        block.className = 'q';
+        block.innerHTML = `<h3>Q${i+1}. ${it.q}</h3>`;
+        const opts = document.createElement('div');
+        opts.className = 'options';
+        it.options.forEach((op, k) => {
+          const row = document.createElement('label');
+          row.className = 'option';
+          row.innerHTML = `<input type="radio" name="q${i}" value="${k}" /> <span>${op}</span>`;
+          opts.appendChild(row);
+        });
+        block.appendChild(opts);
+        els.questionsWrap.appendChild(block);
+      });
+    }
+
+    function startExam(){
+      const name = els.studentName.value.trim();
+      const key = els.chapter.value;
+      const count = Math.max(1, Math.min(50, Number(els.qCount.value)||10));
+      const neg = Math.max(0, Number(els.negMark.value)||0);
+      if (!key){ alert('অধ্যায় নির্বাচন করো'); return; }
+      current.chapterKey = key; current.neg = neg;
+      current.list = prepareQuestions(questionBank[key], count);
+      renderQuestions(current.list);
+
+      els.activeChapter.textContent = questionBank[key].title;
+      els.activeName.textContent = name || 'Anonymous';
+
+      // timer
+      clearInterval(current.timerId); current.timerId = null; els.timerWrap.hidden = true;
+      if (els.useTimer.checked){
+        const mins = Math.max(1, Number(els.minutes.value)||15);
+        const now = Date.now();
+        current.endsAt = now + mins*60*1000;
+        els.timerWrap.hidden = false;
+        tick();
+        current.timerId = setInterval(tick, 1000);
+      }
+
+      hide(els.setup); show(els.quiz); hide(els.result);
+    }
+
+    function tick(){
+      const remain = Math.max(0, current.endsAt - Date.now());
+      const s = Math.floor(remain/1000);
+      const mm = String(Math.floor(s/60)).padStart(2,'0');
+      const ss = String(s%60).padStart(2,'0');
+      els.timer.textContent = `${mm}:${ss}`;
+      if (remain <= 0){
+        clearInterval(current.timerId); current.timerId = null;
+        submitExam(true);
+      }
+    }
+
+    function submitExam(auto=false){
+      const nodes = Array.from(els.questionsWrap.querySelectorAll('.q'));
+      let right = 0, wrong = 0, blank = 0;
+      const reviewBlocks = [];
+
+      nodes.forEach((block, i) => {
+        const chosen = block.querySelector('input[type="radio"]:checked');
+        const ans = current.list[i].correctIndex;
+        const opts = Array.from(block.querySelectorAll('.option'));
+        if (!chosen){ blank++; }
+        else if (Number(chosen.value) === ans){ right++; }
+        else { wrong++; }
+
+        // decorate
+        opts.forEach((row, k) => {
+          row.classList.remove('ok','bad');
+          if (k === ans) row.classList.add('ok');
+          if (chosen && Number(chosen.value) === k && k !== ans) row.classList.add('bad');
+        });
+
+        // build review
+        const rev = document.createElement('div');
+        rev.className = 'q';
+        const your = chosen ? current.list[i].options[Number(chosen.value)] : '—';
+        const corr = current.list[i].options[ans];
+        rev.innerHTML = `<strong>Q${i+1}.</strong> ${current.list[i].q}<br/>আপনার উত্তর: <em>${your}</em><br/>সঠিক উত্তর: <strong>${corr}</strong>`;
+        reviewBlocks.push(rev);
+      });
+
+      const neg = current.neg;
+      const score = Math.max(0, right - wrong*neg);
+      const total = nodes.length;
+
+      els.summary.innerHTML = `অধ্যায়: <strong>${questionBank[current.chapterKey].title}</strong> • মোট প্রশ্ন: ${total} • সঠিক: ${right} • ভুল: ${wrong} • ফাঁকা: ${blank} • নেগেটিভ: ${neg} • <strong>স্কোর: ${score.toFixed(2)}</strong>`;
+      els.review.innerHTML = '';
+      reviewBlocks.forEach(b => els.review.appendChild(b));
+
+      // prepare download + email
+      const name = els.activeName.textContent;
+      const now = new Date();
+      const text = [
+        `Student: ${name}`,
+        `Chapter: ${questionBank[current.chapterKey].title}`,
+        `When: ${now.toLocaleString()}`,
+        `Total: ${total}`,
+        `Right: ${right} | Wrong: ${wrong} | Blank: ${blank}`,
+        `Negative: ${neg}`,
+        `Score: ${score.toFixed(2)}`
+      ].join('\n');
+
+      const blob = new Blob([text], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      els.downloadBtn.href = url;
+      els.downloadBtn.download = `Result_${name || 'Anonymous'}_${now.toISOString().slice(0,10)}.txt`;
+
+      const mail = `mailto:ganeshnandipc1122@gmail.com?subject=${encodeURIComponent('MCQ Result — ' + (name||'Anonymous'))}&body=${encodeURIComponent(text)}`;
+      els.emailBtn.href = mail;
+
+      show(els.result); hide(els.setup); // keep quiz visible for highlighting
+      if (!auto) window.scrollTo({top:0,behavior:'smooth'});
+      clearInterval(current.timerId); current.timerId = null;
+    }
+
+    function resetAll(keepName=false){
+      els.questionsWrap.innerHTML='';
+      els.review.innerHTML='';
+      if (!keepName) els.studentName.value='';
+      els.qCount.value=10; els.negMark.value=0; els.useTimer.checked=false; els.timerWrap.hidden=true;
+      current = { list: [], chapterKey: null, timerId: null, endsAt: null, neg: 0 };
+      hide(els.quiz, els.result); show(els.setup);
+    }
+  </script>
+</body>
+</html>
